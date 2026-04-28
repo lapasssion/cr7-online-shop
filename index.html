@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CR7 Online Shop — #bypassion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #f0d080;
+      --black: #0a0a0a;
+      --dark: #111111;
+      --gray: #1a1a1a;
+    }
+
+    body {
+      background: var(--black);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 60px;
+      border-bottom: 1px solid #222;
+      position: sticky;
+      top: 0;
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 4px;
+      color: var(--gold);
+    }
+
+    .logo span { color: #fff; }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 40px;
+    }
+
+    nav ul a {
+      color: #aaa;
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    nav ul a:hover { color: var(--gold); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      background: radial-gradient(ellipse at center, #1a1400 0%, #0a0a0a 70%);
+      padding: 60px 20px;
+    }
+
+    .hero::before {
+      content: 'CR7';
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 40vw;
+      color: rgba(201,168,76,0.04);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      letter-spacing: -10px;
+    }
+
+    .hero-content { position: relative; z-index: 2; }
+
+    .hero-tag {
+      font-size: 11px;
+      letter-spacing: 5px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(60px, 12vw, 140px);
+      line-height: 0.9;
+      letter-spacing: 8px;
+      margin-bottom: 30px;
+    }
+
+    .hero h1 span { color: var(--gold); }
+
+    .hero p {
+      font-size: 14px;
+      color: #888;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 50px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 16px 50px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      transition: all 0.3s;
+    }
+
+    .btn:hover {
+      background: var(--gold);
+      color: #000;
+    }
+
+    /* MARQUEE */
+    .marquee-wrap {
+      background: var(--gold);
+      padding: 14px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      animation: marquee 20s linear infinite;
+    }
+
+    .marquee-track span {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 6px;
+      color: #000;
+      margin: 0 40px;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* PRODUCTS */
+    .section {
+      padding: 100px 60px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-header h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 60px;
+      letter-spacing: 8px;
+      color: #fff;
+    }
+
+    .section-header h2 span { color: var(--gold); }
+
+    .section-header p {
+      color: #555;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: 10px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2px;
+    }
+
+    .product-card {
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .product-img {
+      height: 320px;
+      background: var(--gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      transition: transform 0.5s;
+    }
+
+    .product-card:hover .product-img { transform: scale(1.05); }
+
+    .product-info {
+      padding: 24px;
+      border-top: 1px solid #222;
+    }
+
+    .product-info h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 3px;
+      margin-bottom: 6px;
+    }
+
+    .product-info .price {
+      color: var(--gold);
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    .coming-soon-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: var(--gold);
+      color: #000;
+      font-size: 9px;
+      letter-spacing: 2px;
+      padding: 6px 12px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    /* ABOUT */
+    .about {
+      padding: 100px 60px;
+      background: var(--dark);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-text h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 60px;
+      letter-spacing: 6px;
+      line-height: 1;
+      margin-bottom: 30px;
+    }
+
+    .about-text h2 span { color: var(--gold); }
+
+    .about-text p {
+      color: #888;
+      line-height: 1.8;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .stat {
+      border-left: 2px solid var(--gold);
+      padding-left: 20px;
+    }
+
+    .stat h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 48px;
+      color: var(--gold);
+      letter-spacing: 2px;
+    }
+
+    .stat p {
+      color: #555;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 60px;
+      border-top: 1px solid #1a1a1a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer .logo { font-size: 22px; }
+
+    footer p {
+      color: #333;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 20px; }
+      nav ul { display: none; }
+      .section { padding: 60px 20px; }
+      .about { grid-template-columns: 1fr; padding: 60px 20px; gap: 40px; }
+      footer { flex-direction: column; gap: 20px; text-align: center; padding: 40px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">CR7<span>.</span></div>
+    <ul>
+      <li><a href="#products">Collection</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="mailto:tursunboyevjasurbek77@gmail.com">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-tag">Tashkent, Uzbekistan</p>
+      <h1>CR7<br><span>Online</span><br>Shop</h1>
+      <p>#bypassion</p>
+      <a href="#products" class="btn">Explore Collection</a>
+    </div>
+  </section>
+
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>CLOTHING</span><span>SNEAKERS</span><span>PREMIUM QUALITY</span><span>TASHKENT</span><span>#BYPASSION</span><span>CR7</span>
+      <span>CLOTHING</span><span>SNEAKERS</span><span>PREMIUM QUALITY</span><span>TASHKENT</span><span>#BYPASSION</span><span>CR7</span>
+    </div>
+  </div>
+
+  <section class="section" id="products">
+    <div class="section-header">
+      <h2>New <span>Collection</span></h2>
+      <p>Coming Soon — Stay Tuned</p>
+    </div>
+    <div class="products">
+      <div class="product-card">
+        <div class="product-img">👟</div>
+        <div class="coming-soon-badge">Coming Soon</div>
+        <div class="product-info">
+          <h3>Premium Sneakers</h3>
+          <p class="price">Price TBA</p>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">👕</div>
+        <div class="coming-soon-badge">Coming Soon</div>
+        <div class="product-info">
+          <h3>Street Wear</h3>
+          <p class="price">Price TBA</p>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">🧢</div>
+        <div class="coming-soon-badge">Coming Soon</div>
+        <div class="product-info">
+          <h3>Accessories</h3>
+          <p class="price">Price TBA</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about-text">
+      <h2>Built With <span>Passion</span></h2>
+      <p>CR7 Online Shop is a Tashkent-based fashion store focused on delivering premium clothing and sneakers to Uzbekistan.</p>
+      <p>We believe style is a statement. Every piece we carry is selected with care, quality, and passion.</p>
+      <a href="mailto:tursunboyevjasurbek77@gmail.com" class="btn">Get In Touch</a>
+    </div>
+    <div class="about-stats">
+      <div class="stat">
+        <h3>UZ</h3>
+        <p>Based in Tashkent</p>
+      </div>
+      <div class="stat">
+        <h3>100%</h3>
+        <p>Quality Guaranteed</p>
+      </div>
+      <div class="stat">
+        <h3>CR7</h3>
+        <p>Our Brand</p>
+      </div>
+      <div class="stat">
+        <h3>∞</h3>
+        <p>By Passion</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="logo">CR7<span style="color:#fff">.</span></div>
+    <p>© 2026 CR7 Online Shop — Tashkent, Uzbekistan</p>
+    <p>#BYPASSION</p>
+  </footer>
+
+</body>
+</html>
